@@ -1,54 +1,34 @@
 <?php
+/**
+ * Template Name: Contact
+ *
+ * @package sodaandcookies
+ */
 
-/*
-Template Name: Contact
-*/
-
+get_header( 'light' );
 ?>
 
-<?php get_header('light'); ?>
+<section class="page-intro section">
+	<div class="container split">
+		<div>
+			<p class="eyebrow">Let’s Connect</p>
+			<h1 class="display">Contact</h1>
+		</div>
 
-<div class="spacer"></div>
+		<div>
+			<p class="contact__label">Work &amp; Collaboration</p>
+			<a class="contact__email" href="mailto:hello@sodaandcookies.com">hello@sodaandcookies.com</a>
 
-<!-- CONTACT -->
-<section class="py-7 py-md-9">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-12 col-md-8 col-lg-6 text-center">
-      
-      <?php if (have_posts()) : ?>
-      <?php while (have_posts()) : the_post(); ?>
-
-        <!-- Heading -->
-        <h2 class="mb-2">
-        <?php the_title(); ?>
-        </h2>
-
-        <!-- Subheading -->
-        <p class="mb-6">
-          Have a question? Looking to collab on a project? Send over an email!
-        </p>
-
-      </div>
-    </div>
-    <div class="row" style="margin: 10px;overflow: hidden;">
-      <div class="col order-md-1">
-
-      <?php the_content(' '); ?> 
-
-      </div>
-    </div>
-
-    <?php endwhile; ?>
-    <?php endif; ?>
-    
-  </div>
+			<p class="contact__label">Socials</p>
+			<ul class="socials">
+				<li><a href="https://www.instagram.com/bodegastaples/" rel="me noopener"><?php echo sc_theme_img( 'ig-contact.png', 'Instagram' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a></li>
+				<li><a href="https://www.youtube.com/@soda-cookies" rel="me noopener"><?php echo sc_theme_img( 'youtube-contact.png', 'YouTube' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a></li>
+			</ul>
+		</div>
+	</div>
 </section>
-      
-<script>
-  document.getElementById("g100-name").setAttribute("placeholder","Full Name");
-  document.getElementById("g100-email").setAttribute("placeholder","Email Address");
-  document.getElementById("contact-form-comment-g100-message").setAttribute("placeholder","Message");
-</script>
 
-<?php get_footer(); ?>
+<?php
+sc_divider();
+sc_booking_band();
+get_footer();

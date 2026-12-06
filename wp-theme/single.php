@@ -1,160 +1,100 @@
-<?php get_header('light'); ?>
+<?php
+/**
+ * Single blog post.
+ *
+ * Layout: date, title, subheading, featured photo, story, then the post's
+ * gallery as a full-width masonry grid, then previous / next tiles.
+ *
+ * @package sodaandcookies
+ */
 
-<?php 
-$thumbnail_id = get_post_thumbnail_id( $post->ID );
-$alt = get_post_meta($thumbnail_id, '_wp_attachment_image_alt', true);  
-?>
+get_header( 'light' );
 
-	<?php if (have_posts()) : ?>
-  <?php while (have_posts()) : the_post(); ?>
+while ( have_posts() ) :
+	the_post();
+	$sc_gallery = sc_gallery_ids();
+	?>
 
-<!-- ARTICLE -->
-<article class="pt-10 pt-md-12">
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-12 text-center">
+	<article <?php post_class( 'page-intro' ); ?>>
+		<div class="container">
+			<header class="post-head">
+				<p class="eyebrow"><time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date( 'F j, Y' ) ); ?></time></p>
+				<h1 class="display"><?php the_title(); ?></h1>
+				<?php if ( sc_field( 'sub-heading' ) ) : ?>
+					<p class="post-head__sub"><?php sc_the_field( 'sub-heading' ); ?></p>
+				<?php endif; ?>
+			</header>
 
-          <!-- Preheading -->
-          <h6 class="text-xs text-primary"><?php the_time('F j, Y'); ?></h6>
+			<?php if ( has_post_thumbnail() ) : ?>
+				<figure class="post-figure">
+					<?php
+					echo sc_post_img( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+						null,
+						'sc-wide',
+						array(
+							'class'         => '',
+							'sizes'         => '(min-width: 1140px) 1140px, 100vw',
+							'loading'       => 'eager',
+							'fetchpriority' => 'high',
+						)
+					);
+					?>
+				</figure>
+			<?php endif; ?>
 
-          <!-- Heading -->
-          <h1 class="display-2 mb-4 blog-title"><?php the_title(); ?></h1>
+			<div class="prose">
+				<?php echo sc_content_without_gallery(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the_content filters. ?>
+			</div>
+		</div>
 
-          <!-- Subheading -->
-          <p class="mb-6">
-            <?php the_field('sub-heading'); ?>
-          </p>
+		<?php if ( $sc_gallery ) : ?>
+			<section class="section">
+				<div class="container">
+					<?php sc_render_gallery( $sc_gallery ); ?>
+				</div>
+			</section>
+		<?php endif; ?>
+	</article>
 
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-12">
+	<?php sc_divider(); ?>
 
-          <!-- Image -->
-          <figure class="mb-6 text-center">
-            <img class="img-fluid" src="<?php echo get_the_post_thumbnail_url(); ?>" alt="<?php echo $alt; ?>">
-          </figure>
+	<?php
+	$sc_prev = get_previous_post();
+	$sc_next = get_next_post();
+	?>
+	<nav class="section router" aria-label="<?php esc_attr_e( 'More posts', 'sodaandcookies' ); ?>">
+		<div class="container tiles tiles--2 tiles--lined">
+			<?php if ( $sc_prev ) : ?>
+				<a class="tile" href="<?php echo esc_url( get_permalink( $sc_prev ) ); ?>">
+					<?php echo sc_post_img( $sc_prev, 'sc-tile', array( 'sizes' => '(min-width: 900px) 570px, 100vw' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<span class="router__eyebrow">Previous Post</span>
+					<span class="router__title"><?php echo esc_html( get_the_title( $sc_prev ) ); ?></span>
+				</a>
+			<?php else : ?>
+				<div class="tile">
+					<?php echo sc_theme_img( 'router-prev.webp', '', array( 'sizes' => '(min-width: 900px) 570px, 100vw' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<span class="router__eyebrow">First things first</span>
+					<span class="router__title">Welcome to the beginning</span>
+				</div>
+			<?php endif; ?>
 
-        </div>
-      </div>
-      <div class="row justify-content-center">
-        <div class="col-12 col-md-10 col-lg-8">
-          <?php 
-          $content = get_the_content();
-          $content = preg_replace("/<img[^>]+\>/i", " ", $content);          
-          $content = apply_filters('the_content', $content);
-          $content = str_replace(']]>', ']]>', $content);
-          echo $content;
-          ?>
-        </div>
-      </div>
-    </div>
-  </article>
+			<?php if ( $sc_next ) : ?>
+				<a class="tile tile--end" href="<?php echo esc_url( get_permalink( $sc_next ) ); ?>">
+					<?php echo sc_post_img( $sc_next, 'sc-tile', array( 'sizes' => '(min-width: 900px) 570px, 100vw' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<span class="router__eyebrow">Next Post</span>
+					<span class="router__title"><?php echo esc_html( get_the_title( $sc_next ) ); ?></span>
+				</a>
+			<?php else : ?>
+				<div class="tile tile--end">
+					<?php echo sc_theme_img( 'router-next.webp', '', array( 'sizes' => '(min-width: 900px) 570px, 100vw' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<span class="router__eyebrow">Stay Tuned</span>
+					<span class="router__title">New stuff coming soon</span>
+				</div>
+			<?php endif; ?>
+		</div>
+	</nav>
 
-  <!-- GALLERY -->
-  <section class="py-7 py-md-9">
-      <div class="container">
-        <div class="row gx-3" data-isotope>
-        
-        <?php
-        if ( get_post_gallery() ) {
+	<?php
+endwhile;
 
-            $gallery        = get_post_gallery( get_the_ID(), false );
-            $galleryIDS     = $gallery['ids'];
-            $pieces         = explode(",", $galleryIDS);
-
-            foreach ($pieces as $key => $value ) { 
-
-                $image_medium   = wp_get_attachment_image_src( $value, 'medium'); 
-                $image_full     = wp_get_attachment_image_src( $value, 'full'); 
-            ?>
-
-            <div class="col-6 col-sm-6 col-md-4">
-                <!-- Item -->
-                <a class="d-block mb-3" href="#" data-bigpicture='{ "imgSrc": "<?php echo $image_full[0] ?>" }'>
-                    <img class="img-fluid" src="<?php echo $image_full[0] ?>" alt="...">
-                </a>
-            </div>
-            <?php 
-            }
-        }
-        ?>
-
-        </div>
-      </div>
-    </section>
-
-  <section>
-    <div class="container">
-      <div class="mt-6 mt-md-9 mb-0 divider"></div>
-    </div>
-  </section>
-
-  <?php endwhile; ?>
-  <?php else : ?>
-
-  <?php get_template_part( 'inc/post-none' ); ?>
-
-  <?php endif; ?>
-
-  <!-- Next/Previous Post-->
-  <section class="router">
-  <?php
-	$previous = get_previous_post();
-	$next = get_next_post();
-  ?>
-    <div class="container">
-      <div class="row">
-
-    <?php if ($previous != NULL) { ?>
-          <div class="col-lg-6 col-sm-12 border bg-cover" <?php $url = wp_get_attachment_url( get_post_thumbnail_id($previous->ID) ); echo 'style="background-image: linear-gradient(rgba(0, 0, 0, 0.527),rgba(0, 0, 0, 0.5)) , url('. $url.'); height: 250px;"' ?>>
-            <a href="<?php echo get_permalink($previous->ID); ?>">
-              <div class="col-12 router-post">
-                <span class="router-eyebrow">Previous Post</span>
-                <h3 class="router-title"><?php echo esc_attr($previous->post_title); ?></h3>
-              </div>
-            </a>
-          </div>
-    
-    <?php } else { ?>
-
-        <div class="col-lg-6 col-sm-12 border bg-cover" style="background-image: linear-gradient(rgba(0, 0, 0, 0.527),rgba(0, 0, 0, 0.5)) , url(<?php bloginfo('template_url'); ?>/img/router-prev.jpg); height: 250px;">
-            <a href="<?php echo get_permalink($previous->ID); ?>">
-              <div class="col-12 router-post">
-                <span class="router-eyebrow">First things first</span>
-                <h3 class="router-title">Welcome to the begining</h3>
-              </div>
-            </a>
-          </div>
-    
-    <?php } ?>
-
-    <?php if ($next != NULL) { ?>
-
-        <div class="col-lg-6 col-sm-12 border bg-cover" <?php $url = wp_get_attachment_url( get_post_thumbnail_id($next->ID) ); echo 'style="background-image: linear-gradient(rgba(0, 0, 0, 0.527),rgba(0, 0, 0, 0.5)) , url('. $url.'); height: 250px;"' ?>>
-          <a href="<?php echo get_permalink($next->ID); ?>">
-            <div class="col-12 router-post align-right">
-              <span class="router-eyebrow">Next Post</span>
-              <h3 class="router-title"><?php echo esc_attr($next->post_title); ?></h3>
-            </div>
-          </a>
-        </div>
-        
-    <?php } else { ?>
-
-        <div class="col-lg-6 col-sm-12 border bg-cover" style="background-image: linear-gradient(rgba(0, 0, 0, 0.527),rgba(0, 0, 0, 0.5)) , url(<?php bloginfo('template_url'); ?>/img/router-next.jpg); height: 250px;">
-          <a href="<?php echo get_permalink($next->ID); ?>">
-            <div class="col-12 router-post align-right">
-              <span class="router-eyebrow">Stayed Tuned</span>
-              <h3 class="router-title">New stuff coming soon</h3>
-            </div>
-          </a>
-        </div>
-
-    <?php } ?>
-
-      </div>
-    </div>
-  </section>
-
-<?php get_footer(); ?>
+get_footer();

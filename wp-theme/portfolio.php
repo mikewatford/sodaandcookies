@@ -1,62 +1,73 @@
 <?php
-/*
-Template Name: Portfolio 
-*/
+/**
+ * Template Name: Portfolio
+ *
+ * Grid of portfolio collections (the "portfolio" post type).
+ * The page's featured image is the hero; "sub-heading" and "video_url" are custom fields.
+ *
+ * @package sodaandcookies
+ */
 
-$args = array(  
-    'post_type' => 'portfolio',
-    'post_status' => 'publish',
-    'posts_per_page' => -1,
-    'order' => 'date',
-   );
+$sc_page_id     = get_queried_object_id();
+$sc_collections = new WP_Query(
+	array(
+		'post_type'      => 'portfolio',
+		'post_status'    => 'publish',
+		'posts_per_page' => -1,
+		'orderby'        => array(
+			'menu_order' => 'ASC',
+			'date'       => 'DESC',
+		),
+		'no_found_rows'  => true,
+	)
+);
 
-$loop = new WP_Query( $args );
+get_header();
 
+$sc_reel = sc_field( 'video_url', $sc_page_id );
+sc_hero(
+	array(
+		'image_id' => get_post_thumbnail_id( $sc_page_id ),
+		'title'    => get_the_title( $sc_page_id ),
+		'sub'      => (string) sc_field( 'sub-heading', $sc_page_id ),
+		'extra'    => $sc_reel ? '<a class="hero__link" href="' . esc_url( $sc_reel ) . '">Cinematographer Reel</a>' : '',
+	)
+);
 ?>
 
-<?php get_header(); ?>
+<section class="section">
+	<div class="container">
+		<?php if ( $sc_collections->have_posts() ) : ?>
+			<div class="tiles tiles--2 tiles--gap post-grid">
+				<?php
+				$sc_i = 0;
+				while ( $sc_collections->have_posts() ) :
+					$sc_collections->the_post();
+					?>
+					<a class="tile tile--center portfolio-card" href="<?php the_permalink(); ?>">
+						<?php
+						echo sc_post_img( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+							null,
+							'sc-tile',
+							array(
+								'sizes'   => '(min-width: 1140px) 566px, (min-width: 900px) 50vw, 100vw',
+								'loading' => $sc_i++ < 2 ? 'eager' : 'lazy',
+							)
+						);
+						?>
+						<h2 class="tile__title"><?php the_title(); ?></h2>
+					</a>
+					<?php
+				endwhile;
+				wp_reset_postdata();
+				?>
+			</div>
+		<?php else : ?>
+			<?php get_template_part( 'parts/empty' ); ?>
+		<?php endif; ?>
+	</div>
+</section>
 
- <!-- HEADER -->
- <header data-jarallax data-speed=".8" <?php $url = wp_get_attachment_url( get_post_thumbnail_id($post->ID) ); echo 'style="margin-top: -50px; background-image: linear-gradient(rgba(0, 0, 0, 0.527),rgba(0, 0, 0, 0.5)) , url('. $url.');"' ?>>
-    <div class="pt-10 pb-8 pt-md-15 pb-md-13 bg-black-50">
-        <div class="container">
-          <div class="row justify-content-center">
-            <div class="col-12 col-md-8 col-lg-6 text-center">
-
-              <!-- Heading -->
-              <h1 class="display-6 fw-bold text-white header-margin"><?php the_title(); ?></h1>
-              <span class="sub-heading"><?php the_field('sub-heading'); ?></span>
-              <div class="reel"><a href="<?php the_field('video_url'); ?>">Cinematographer Reel</a></div>
-            </div>
-          </div>
-        </div>
-    </div>
-</header>
-
-    <section class="py-7 py-md-9">
-      <div class="container">
-        <div class="row g-2">
-        
-        <?php while ( $loop->have_posts() ) : $loop->the_post(); ?>
-
-        <div class="col-lg-6 col-sm-12">
-            <a href="<?php the_permalink(); ?>">
-              <div class="p-3 border bg-cover thumb-height bg-black-50" <?php $url = wp_get_attachment_url( get_post_thumbnail_id($post->ID) ); echo 'style="background-image: linear-gradient(rgba(0, 0, 0, 0.527),rgba(0, 0, 0, 0.5)) , url('. $url.');"' ?>>
-                <div class="col-12 text-center post-portfolio center">
-                  <h3 class="blog-title-home"><?php the_title(); ?></h3>
-                </div>
-              </div>
-            </a>
-        </div>
-          
-        <?php endwhile; ?>
-
-        </div>
-      </div>
-    </section>
-
-    <?php get_template_part( 'inc/booking' ); ?> 
-
-    <?php wp_reset_postdata(); ?>
-
-<?php get_footer(); ?>
+<?php
+sc_booking_band();
+get_footer();

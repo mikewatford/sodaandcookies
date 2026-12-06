@@ -1,102 +1,151 @@
 <?php
 /**
- * sodaandcookies's functions and definitions
+ * SODA & COOKIES theme setup.
  *
  * @package sodaandcookies
- * @since sodaandcookies 1.0
  */
- 
+
+defined( 'ABSPATH' ) || exit;
+
+define( 'SC_VERSION', '3.0.0' );
+
+require_once get_template_directory() . '/inc/template-tags.php';
+require_once get_template_directory() . '/inc/seo.php';
+
 /**
- * First, let's set the maximum content width based on the theme's design and stylesheet.
- * This will limit the width of all uploaded images and embeds.
+ * Theme supports, menus and image sizes.
  */
-if ( ! isset( $content_width ) )
-    $content_width = 800; /* pixels */
- 
-if ( ! function_exists( 'sodaandcookies_setup' ) ) :
+function sc_setup() {
+	load_theme_textdomain( 'sodaandcookies', get_template_directory() . '/languages' );
+
+	add_theme_support( 'title-tag' );
+	add_theme_support( 'automatic-feed-links' );
+	add_theme_support( 'post-thumbnails' );
+	add_theme_support( 'responsive-embeds' );
+	add_theme_support( 'align-wide' );
+	add_theme_support( 'wp-block-styles' );
+	add_theme_support( 'editor-styles' );
+	add_theme_support(
+		'html5',
+		array( 'search-form', 'gallery', 'caption', 'style', 'script', 'navigation-widgets' )
+	);
+
+	add_editor_style( 'assets/css/editor.css' );
+
+	register_nav_menus(
+		array(
+			'primary'   => __( 'Header, left of logo', 'sodaandcookies' ),
+			'secondary' => __( 'Header, right of logo', 'sodaandcookies' ),
+			'footer'    => __( 'Footer', 'sodaandcookies' ),
+		)
+	);
+
+	// Tile and gallery sizes. WordPress builds srcset from these automatically.
+	add_image_size( 'sc-tile', 960, 960, false );
+	add_image_size( 'sc-wide', 1600, 1600, false );
+	add_image_size( 'sc-hero', 2400, 2400, false );
+}
+add_action( 'after_setup_theme', 'sc_setup' );
+
 /**
- * Sets up theme defaults and registers support for various WordPress features.
- *
- * Note that this function is hooked into the after_setup_theme hook, which runs
- * before the init hook. The init hook is too late for some features, such as indicating
- * support post thumbnails.
+ * Max content width for embeds.
  */
-function sodaandcookies_setup() {
- 
-    /**
-     * Make theme available for translation.
-     * Translations can be placed in the /languages/ directory.
-     */
-    load_theme_textdomain( 'sodaandcookies', get_template_directory() . '/languages' );
- 
-    /**
-     * Add default posts and comments RSS feed links to &lt;head>.
-     */
-    add_theme_support( 'automatic-feed-links' );
- 
-    /**
-     * Enable support for post thumbnails and featured images.
-     */
-    add_theme_support( 'post-thumbnails' );
- 
-    /**
-     * Add support for two custom navigation menus.
-     */
-    register_nav_menus( array(
-        'primary'   => __( 'Primary Menu', 'sodaandcookies' ),
-        'secondary' => __('Secondary Menu', 'sodaandcookies' )
-    ) );
- 
-    /**
-     * Enable support for the following post formats:
-     * aside, gallery, quote, image, and video
-     */
-    add_theme_support( 'post-formats', array ( 'aside', 'gallery', 'quote', 'image', 'video' ) );
+function sc_content_width() {
+	$GLOBALS['content_width'] = 720;
 }
-endif; // sodaandcookies_setup
-add_action( 'after_setup_theme', 'sodaandcookies_setup' );
+add_action( 'after_setup_theme', 'sc_content_width', 0 );
 
-function mycustom_embed_defaults($embed_size){
-  $embed_size['width'] = 620;
-  $embed_size['height'] = 360;
-  return $embed_size;
-  }
-add_filter('embed_defaults', 'mycustom_embed_defaults');
+/**
+ * One stylesheet, one deferred script. No frameworks.
+ */
+function sc_assets() {
+	$uri  = get_template_directory_uri();
+	$path = get_template_directory();
 
-function sodaandcookies_support() {
+	wp_enqueue_style( 'sc-main', $uri . '/assets/css/main.css', array(), filemtime( $path . '/assets/css/main.css' ) );
 
-    // Add support for block styles.
-    add_theme_support( 'wp-block-styles' );
-
-    // Enqueue editor styles.
-    add_editor_style( 'style.css' );
-    add_theme_support( 'responsive-embeds' );
-    add_theme_support( 'align-wide' );
-    add_theme_support( 'editor-styles' );
-    add_theme_support( 'html5', array('style','script', ) );
-
+	wp_enqueue_script(
+		'sc-main',
+		$uri . '/assets/js/main.js',
+		array(),
+		filemtime( $path . '/assets/js/main.js' ),
+		array(
+			'strategy'  => 'defer',
+			'in_footer' => true,
+		)
+	);
 }
+add_action( 'wp_enqueue_scripts', 'sc_assets' );
 
-function _remove_script_version( $src ){
-    $parts = explode( '?', $src );
-    return $parts[0];
-    }
-    add_filter( 'script_loader_src', '_remove_script_version', 15, 1 );
-    add_filter( 'style_loader_src', '_remove_script_version', 15, 1 );
+/**
+ * Preload the two fonts used above the fold so text doesn't shift.
+ */
+function sc_preload_fonts() {
+	$fonts = array( 'dm-sans-latin.woff2', 'mulish-latin.woff2' );
+	foreach ( $fonts as $font ) {
+		printf(
+			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
+			esc_url( get_template_directory_uri() . '/assets/fonts/' . $font )
+		);
+	}
+}
+add_action( 'wp_head', 'sc_preload_fonts', 1 );
 
-function wpb_remove_version() {
+/**
+ * Favicons. Files live in the site root, as before.
+ */
+function sc_favicons() {
+	if ( has_site_icon() ) {
+		return; // Site Icon set in the Customizer wins.
+	}
+	$root = home_url( '/' );
+	echo '<link rel="icon" href="' . esc_url( $root . 'favicon.ico' ) . '" sizes="any">' . "\n";
+	echo '<link rel="icon" type="image/png" sizes="32x32" href="' . esc_url( $root . 'favicon-32x32.png' ) . '">' . "\n";
+	echo '<link rel="apple-touch-icon" href="' . esc_url( $root . 'apple-touch-icon.png' ) . '">' . "\n";
+	echo '<link rel="manifest" href="' . esc_url( $root . 'site.webmanifest' ) . '">' . "\n";
+	echo '<meta name="theme-color" content="#FDFDFD">' . "\n";
+}
+add_action( 'wp_head', 'sc_favicons', 2 );
 
-    return '';
-        
-    }
-    add_filter('the_generator', 'wpb_remove_version');
+/**
+ * Trim front-end weight WordPress adds by default.
+ */
+function sc_cleanup() {
+	remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+	remove_action( 'wp_print_styles', 'print_emoji_styles' );
+	remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
+	remove_action( 'admin_print_styles', 'print_emoji_styles' );
+	remove_action( 'wp_head', 'wp_generator' );
+	remove_action( 'wp_head', 'wlwmanifest_link' );
+	remove_action( 'wp_head', 'rsd_link' );
+}
+add_action( 'init', 'sc_cleanup' );
 
+/**
+ * Embeds: keep the old default size.
+ */
+function sc_embed_defaults( $size ) {
+	$size['width']  = 720;
+	$size['height'] = 405;
+	return $size;
+}
+add_filter( 'embed_defaults', 'sc_embed_defaults' );
 
+/**
+ * Security tweaks carried over from the previous theme.
+ * Username-only login, and a generic login error message.
+ */
 remove_filter( 'authenticate', 'wp_authenticate_email_password', 20 );
 
-function no_wordpress_errors(){
-    return 'Something is wrong!';
-  }
-  add_filter( 'login_errors', 'no_wordpress_errors' );
+function sc_login_errors() {
+	return __( 'Something is wrong!', 'sodaandcookies' );
+}
+add_filter( 'login_errors', 'sc_login_errors' );
 
-?>
+/**
+ * Pattern category for the theme's block patterns (patterns/ folder).
+ */
+function sc_pattern_category() {
+	register_block_pattern_category( 'sodaandcookies', array( 'label' => __( 'Soda & Cookies', 'sodaandcookies' ) ) );
+}
+add_action( 'init', 'sc_pattern_category' );

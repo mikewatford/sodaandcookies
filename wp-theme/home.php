@@ -1,176 +1,141 @@
 <?php
+/**
+ * Template Name: Home
+ *
+ * Front page: hero, YouTube + Portfolio tiles, promo band, latest posts.
+ *
+ * @package sodaandcookies
+ */
 
-/*
-Template Name: Home
-*/
+$sc_page_id = get_queried_object_id();
 
-$sticky = get_option( 'sticky_posts' );
-if ( !empty( $sticky ) ) { 
-    $args = array(
-        'posts_per_page' => 1,
-        'post__in'  => $sticky,
-    );
-
-    $query = new WP_Query( $args );
+// One sticky post becomes the "Featured" tile.
+$sc_sticky   = get_option( 'sticky_posts' );
+$sc_featured = null;
+if ( ! empty( $sc_sticky ) ) {
+	$sc_featured = new WP_Query(
+		array(
+			'posts_per_page'      => 1,
+			'post__in'            => $sc_sticky,
+			'ignore_sticky_posts' => 1,
+			'no_found_rows'       => true,
+		)
+	);
 }
 
-$home = array(
-    'post_type' => 'post',
-    'posts_per_page' => 2,
-    'post__not_in' => get_option( 'sticky_posts' ),
-  );
+$sc_recent = new WP_Query(
+	array(
+		'post_type'           => 'post',
+		'posts_per_page'      => 2,
+		'post__not_in'        => $sc_sticky,
+		'ignore_sticky_posts' => 1,
+		'no_found_rows'       => true,
+	)
+);
 
-  $loop = new WP_Query( $home );
+get_header();
 
+sc_hero(
+	array(
+		'image_file' => 'header.webp',
+		'title'      => 'Purpose&nbsp;Through<br>Creative&nbsp;Distraction',
+		'sub'        => 'Hi there, I’m Mike Watford.<br>A professional photographer and video creator based in the Bay Area.',
+		'extra'      => '<a class="btn btn--light btn--thin" href="' . esc_url( home_url( '/about/' ) ) . '">The Full Story</a>',
+		'tall'       => true,
+		'parallax'   => true,
+		'srcset'     => sc_asset( 'header-1200.webp' ) . ' 1200w, ' . sc_asset( 'header.webp' ) . ' 2400w',
+	)
+);
 ?>
 
-<?php get_header(); ?>
+<section class="tiles tiles--2 tiles--lined home-feature" aria-label="<?php esc_attr_e( 'Explore', 'sodaandcookies' ); ?>">
+	<article class="tile tile--start">
+		<?php echo sc_theme_img( 'youtube.webp', '', array( 'sizes' => '(min-width: 900px) 50vw, 100vw' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+		<h2 class="tile__title">The YouTube Channel</h2>
+		<p class="tile__text">Videos on photography, sneakers, and creative endeavors</p>
+		<div><a class="btn btn--light tile__link" href="https://www.youtube.com/channel/UCvVv-RxIdEKAaLT1ilc6bLw" rel="me noopener">Subscribe</a></div>
+	</article>
 
-<!-- WELCOME -->
-<header data-jarallax data-speed=".8" style="margin-top: -50px; background-image: url(<?php bloginfo('template_url'); ?>/img/header.jpg);">
-      <div class="d-flex flex-column min-vh-100 bg-black-50 pt-10 pt-md-8 pb-7 pb-md-0">
-        <div class="container my-auto">
-          <div class="row justify-content-center">
-            <div class="col-12 col-md-8 col-lg-6 text-center">
+	<article class="tile tile--end">
+		<?php echo sc_theme_img( 'porfolio-home.webp', '', array( 'sizes' => '(min-width: 900px) 50vw, 100vw' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+		<h2 class="tile__title">The Portfolio</h2>
+		<p class="tile__text">Portraits, landscape, and more</p>
+		<div><a class="btn btn--light tile__link" href="<?php echo esc_url( home_url( '/portfolio/' ) ); ?>">View the Work</a></div>
+	</article>
+</section>
 
-              <!-- Heading -->
-              <h1 class="display-1 text-white mb-4">
-                Purpose Through Creative Distraction
-              </h1>
+<?php
+// Promo band (preset / shop drop). Managed from the Home page's custom fields.
+$sc_promo_img = sc_field( 'featured_image', $sc_page_id );
+$sc_promo_url = sc_field( 'shop_link', $sc_page_id );
+if ( $sc_promo_img || sc_field( 'title', $sc_page_id ) ) :
+	$sc_promo_img_id = is_numeric( $sc_promo_img ) ? (int) $sc_promo_img : ( is_array( $sc_promo_img ) ? (int) $sc_promo_img['ID'] : attachment_url_to_postid( (string) $sc_promo_img ) );
+	?>
+	<section class="tile promo">
+		<?php
+		if ( $sc_promo_img_id ) {
+			echo sc_attachment_img( $sc_promo_img_id, 'sc-hero', array( 'class' => 'media__img', 'sizes' => '100vw', 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		} elseif ( is_string( $sc_promo_img ) && $sc_promo_img ) {
+			echo '<img class="media__img" src="' . esc_url( $sc_promo_img ) . '" alt="" loading="lazy" decoding="async">';
+		}
+		?>
+		<div class="container">
+			<div class="promo__body">
+				<p class="promo__desc"><?php sc_the_field( 'description', $sc_page_id ); ?></p>
+				<h2 class="promo__title"><?php sc_the_field( 'title', $sc_page_id ); ?></h2>
+				<?php if ( $sc_promo_url ) : ?>
+					<a class="btn btn--light" href="<?php echo esc_url( $sc_promo_url ); ?>"><?php echo esc_html( sc_field( 'shop_cta', $sc_page_id ) ? sc_field( 'shop_cta', $sc_page_id ) : __( 'Learn More', 'sodaandcookies' ) ); ?></a>
+				<?php endif; ?>
+			</div>
+		</div>
+	</section>
+<?php endif; ?>
 
-              <!-- Subheading -->
-              <p class="text-center mb-7 white">
-                Hi there, I'm Mike Watford. <br>I'm a professional photographer and short form video creator based in Northern California.
-              </p>
+<section class="section latest">
+	<div class="container">
+		<div class="latest__head">
+			<h2 class="latest__label">Latest on the blog</h2>
+			<a class="btn latest__all" href="<?php echo esc_url( home_url( '/blog/' ) ); ?>">Browse all Posts</a>
+		</div>
 
-              <!-- Button -->
-              <a class="main-button mb-7 mb-md-0" href="/about/">
-                The Full Story
-              </a>
-            </div>
-          </div>
-        </div>
-        
-      </div>
-    </header>
+		<?php if ( $sc_featured && $sc_featured->have_posts() ) : ?>
+			<div class="latest__featured">
+				<?php
+				while ( $sc_featured->have_posts() ) :
+					$sc_featured->the_post();
+					?>
+					<article class="tile tile--center">
+						<?php echo sc_post_img( null, 'sc-hero', array( 'sizes' => '(min-width: 1140px) 1140px, 100vw' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						<p class="tile__eyebrow">Featured</p>
+						<h3 class="tile__title"><?php the_title(); ?></h3>
+						<a class="btn btn--light tile__link" href="<?php the_permalink(); ?>">Keep Reading<span class="screen-reader-text">: <?php the_title(); ?></span></a>
+					</article>
+					<?php
+				endwhile;
+				wp_reset_postdata();
+				?>
+			</div>
+		<?php endif; ?>
 
-    <section>
-      <div class="row g-0">
-        <div class="col-lg-6 col-sm-12">
-          <div class="border bg-light bg-cover youtube-bg">
-            <div class="container">
-              <div class="row youtube">
-                <div class="col white">
-                  <div class="thumb-title-home">The Youtube Channel</div>
-                  <p>Videos on photography, sneakers, and creative indevours</p>
-                    <a href="https://www.youtube.com/channel/UCvVv-RxIdEKAaLT1ilc6bLw">
-                      <div class="col-sm-3 cta-button">Subscribe</div>
-                    </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-6 col-sm-12">
-          <div class="border bg-light bg-cover" style="background-image: linear-gradient(rgba(0, 0, 0, 0.527),rgba(0, 0, 0, 0.5)) , url(<?php bloginfo('template_url'); ?>/img/porfolio-home.jpg); height: 480px;">
-            <div class="container">
-              <div class="row align-self-end portfolio-home">
-                <div class="col white">
-                  <div class="thumb-title-home">The Portfolio</div>
-                    <p>Portaits, landscape, and more</p>
-                    <a href="/portfolio/">
-                      <div class="col-sm-4 right cta-button">View the Work</div>
-                    </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+		<?php if ( $sc_recent->have_posts() ) : ?>
+			<div class="tiles tiles--2 tiles--lined latest__grid">
+				<?php
+				while ( $sc_recent->have_posts() ) :
+					$sc_recent->the_post();
+					?>
+					<article class="tile tile--center">
+						<?php echo sc_post_img( null, 'sc-tile', array( 'sizes' => '(min-width: 1140px) 570px, (min-width: 900px) 50vw, 100vw' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						<h3 class="tile__title"><?php the_title(); ?></h3>
+						<a class="btn btn--light tile__link" href="<?php the_permalink(); ?>">Keep Reading<span class="screen-reader-text">: <?php the_title(); ?></span></a>
+					</article>
+					<?php
+				endwhile;
+				wp_reset_postdata();
+				?>
+			</div>
+		<?php endif; ?>
+	</div>
+</section>
 
-    <!-- Shop Feature -->
-    <section class="py-7 py-md-9 bg-light bg-cover" style="background-image: url(<?php the_field('featured_image'); ?>); height: 350px;">
-      <div class="container">
-        <div class="col-lg-4">
-          
-        <!-- <div class="row">
-            <div class="eyebrow">Lastest Drop</div>
-          </div> -->
-
-          <div class="row">
-          <div class="shop-desc"><?php the_field('description'); ?></div>
-            <div class="shop-title"><?php the_field('title'); ?></div>
-          </div>
-
-          <a href="<?php the_field('shop_link'); ?>">
-            <div class="shop-home cta-button">Free Preset</div>
-          </a>
-          
-        </div>
-      </div>
-    </section>
-
-    <section class="py-7">
-      <div class="container">
-        
-        <div class="row g-0 blog-section-home">
-          <div class="col latest-blog">
-            <strong>Latest on the blog</strong>
-          </div>
-          <div class="col">
-            <a href="/blog/">
-              <div class="browse-post-home">Browse all Posts</div>
-            </a>
-          </div>
-        </div>
- 
-        <!-- Blog Feature -->
-        <div class="row">
-        
-        <?php if ( $query->have_posts() ) : ?>
-        <?php while ( $query->have_posts() ) : $query->the_post(); ?>
-
-            <div class="col justify-content-center bg-cover" <?php $url = wp_get_attachment_url( get_post_thumbnail_id($post->ID) ); echo 'style="height: 350px; background-image: linear-gradient(rgba(0, 0, 0, 0.527),rgba(0, 0, 0, 0.5)) , url('. $url.');"' ?>>
-                <div class="col-12 text-center featured-post">
-                    <div class="eyebrow">Featured</div>
-                    <div class="featured-title"><?php the_title(); ?></div>
-                    <a href="<?php the_permalink(); ?>">
-                    <div class="cta-button center">Keep Reading</div>
-                    </a>
-                </div>
-            </div>
-
-        <?php endwhile; ?>
-        <?php wp_reset_postdata(); ?>
-        <?php endif; ?>
-
-        </div>
-
-        <!-- Blog recent-->
-        <div class="row">
-              
-        <?php if ( $loop->have_posts() ) : ?>
-        <?php while ( $loop->have_posts() ) : $loop->the_post(); ?>
-        
-            <div class="col-sm-12 col-lg-6 border bg-cover" <?php $url = wp_get_attachment_url( get_post_thumbnail_id($post->ID) ); echo 'style="height: 480px; background-image: linear-gradient(rgba(0, 0, 0, 0.527),rgba(0, 0, 0, 0.5)) , url('. $url.');"' ?>>
-                <div class="col-12 col-md-8 col-lg-6 text-center blog-post-home center">
-                    <h3 class="blog-title-home"><?php the_title(); ?></h3>
-                    <a href="<?php the_permalink(); ?>">
-                        <div class="cta-button center">Keep Reading</div>
-                    </a>
-                </div>
-            </div>
-
-            <?php endwhile; ?>
-          
-        </div>
-
-        <?php endif; ?>
-        <?php wp_reset_query(); ?>
-
-      </div>
-    </section>
-
-
-<?php get_footer(); ?>
+<?php
+get_footer();
