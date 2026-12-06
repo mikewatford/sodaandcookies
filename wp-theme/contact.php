@@ -12,7 +12,7 @@ get_header( 'light' );
 	<div class="container split">
 		<div>
 			<p class="eyebrow">Let’s Connect</p>
-			<h1 class="display">Contact</h1>
+			<h1 class="display">CONTACT</h1>
 		</div>
 
 		<div>
