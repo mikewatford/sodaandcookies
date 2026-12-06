@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SC_VERSION', '3.0.0' );
+define( 'SC_VERSION', '3.0.1' );
 
 require_once get_template_directory() . '/inc/template-tags.php';
 require_once get_template_directory() . '/inc/seo.php';
@@ -81,7 +81,7 @@ add_action( 'wp_enqueue_scripts', 'sc_assets' );
  * Preload the two fonts used above the fold so text doesn't shift.
  */
 function sc_preload_fonts() {
-	$fonts = array( 'dm-sans-latin.woff2', 'mulish-latin.woff2' );
+	$fonts = array( 'dm-sans-latin.woff2', 'mulish-light-latin.woff2' );
 	foreach ( $fonts as $font ) {
 		printf(
 			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",

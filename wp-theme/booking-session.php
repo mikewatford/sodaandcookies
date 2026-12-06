@@ -21,7 +21,7 @@ while ( have_posts() ) :
 
 			<div class="split">
 				<div>
-					<h1 class="display">Book a Session</h1>
+					<h1 class="display">BOOK A SESSION</h1>
 					<a class="btn external" href="<?php echo esc_url( $sc_book_url ); ?>" rel="noopener">Schedule</a>
 				</div>
 				<p>Glad to have you here and excited for the chance to help you create impressive moments through your portraits. Please explore below for pricing, what to expect and FAQ.<br><br>Please don’t hesitate to reach out with any questions or concerns.</p>
