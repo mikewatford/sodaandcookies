@@ -1,7 +1,12 @@
 /*
 Theme Name: SODA & COOKIES
-Theme URI: https://www.sodaandcookies.com
-Description: SODA & COOKIES is about finding purpose through creative distraction. Follow photographer Mike Watford explore the creative journey.
-Version: 2.6.1
+Theme URI: https://sodaandcookies.com
+Description: Purpose through creative distraction. Portfolio and journal of Bay Area photographer Mike Watford. Lean rewrite: no frameworks, modern CSS grid, block-editor ready.
+Version: 3.0.0
+Requires at least: 6.4
+Requires PHP: 7.4
 Author: Mike Watford
+Text Domain: sodaandcookies
 */
+
+/* Styles live in assets/css/main.css. This file only holds the theme header. */

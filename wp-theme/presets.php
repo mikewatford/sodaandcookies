@@ -1,134 +1,90 @@
 <?php
+/**
+ * Template Name: Presets
+ *
+ * Base Layer preset page. Custom field: preset_url (download link).
+ *
+ * @package sodaandcookies
+ */
 
-/*
-Template Name: Presets
-*/
+get_header( 'light' );
 
-?>
+while ( have_posts() ) :
+	the_post();
+	$sc_download = sc_field( 'preset_url' );
+	?>
 
-<?php get_header('light'); ?>
+	<article class="page-intro">
+		<div class="container">
 
-<!-- ARTICLE -->
-<article class="pt-10 pt-md-12 base-layer">
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-lg-6">
+			<div class="split">
+				<div>
+					<p class="eyebrow">Lightroom Preset</p>
+					<h1 class="display">Base Layer</h1>
+					<?php if ( $sc_download ) : ?>
+						<a class="btn" href="<?php echo esc_url( $sc_download ); ?>">Download</a>
+					<?php endif; ?>
+				</div>
+				<div>
+					<p>Using other presets, I found the one-click solution doesn’t always work as advertised. I always found myself doing heavy adjustments before getting to something I enjoyed.</p>
+					<p>Along the way my process turned into steps, or layers.</p>
+					<p>Base Layer, as the name implies, sets a foundation for your editing process. Apply it as a starting point, then continue with your workflow.</p>
+				</div>
+			</div>
 
-            <!-- Preheading -->
-            <h6 class="text-xs text-primary">
-              Lightroom Preset
-            </h6>
+			<div class="compare" data-compare>
+				<?php echo sc_theme_img( 'after.webp', __( 'After applying Base Layer', 'sodaandcookies' ), array( 'sizes' => '(min-width: 1140px) 1140px, 100vw' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<div class="compare__before">
+					<?php echo sc_theme_img( 'before.webp', __( 'Before, straight out of camera', 'sodaandcookies' ), array( 'sizes' => '(min-width: 1140px) 1140px, 100vw' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				</div>
+				<label class="screen-reader-text" for="compare-range"><?php esc_html_e( 'Drag to compare before and after', 'sodaandcookies' ); ?></label>
+				<input class="compare__range" id="compare-range" type="range" min="0" max="100" value="50">
+				<span class="compare__handle" aria-hidden="true"></span>
+			</div>
 
-            <!-- Heading -->
-            <h1 class="display-2 mb-4">
-              Base Layer
-            </h1>
+			<div class="gallery presets__shots" data-gallery aria-label="<?php esc_attr_e( 'Base Layer examples', 'sodaandcookies' ); ?>">
+				<?php
+				$sc_shots = array(
+					'sneakers-bl.webp' => __( 'Sneakers edited with Base Layer', 'sodaandcookies' ),
+					'city-bl.webp'     => __( 'City street edited with Base Layer', 'sodaandcookies' ),
+					'flower-bl.webp'   => __( 'Flower edited with Base Layer', 'sodaandcookies' ),
+				);
+				foreach ( $sc_shots as $sc_file => $sc_alt ) {
+					printf(
+						'<a class="gallery__item" href="%s" data-lightbox>%s</a>',
+						esc_url( sc_asset( $sc_file ) ),
+						sc_theme_img( $sc_file, $sc_alt, array( 'sizes' => '(min-width: 768px) 33vw, 50vw' ) ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					);
+				}
+				?>
+			</div>
 
-            <a href="<?php the_field('preset_url'); ?>">
-              <div class="download">Download</div>
-            </a>
+			<section class="faq" aria-label="<?php esc_attr_e( 'Setup', 'sodaandcookies' ); ?>">
+				<details class="faq__item">
+					<summary>Install Instructions</summary>
+					<div class="faq__answer">
+						<ol class="steps">
+							<li>Download the file to your desktop computer (not to your phone).</li>
+							<li>Open Lightroom and go to the Presets section.</li>
+							<li>Click File &gt; Import Profiles &amp; Presets.</li>
+							<li>Select the preset file(s) and click Import.</li>
+							<li>Restart Lightroom and your preset(s) will be listed in the Presets section.</li>
+						</ol>
+					</div>
+				</details>
+				<details class="faq__item">
+					<summary>Mobile Setup</summary>
+					<div class="faq__answer">
+						<p>How do I get these to work on Lightroom CC Mobile? Install the presets on the desktop version of Lightroom CC first, then they will sync to the Lightroom CC mobile app automatically.</p>
+					</div>
+				</details>
+			</section>
 
-          </div>
+			<p class="presets__note">Presets are not to be shared or resold in any manner.</p>
+		</div>
+	</article>
 
-          <div class="col-lg-6">
-            <p>
-              Using other presets I found the one-click solution does not always work as advertisted. I always found myself doing heavy adjustments before getting to something I enjoyed. 
-              <br><br>
-              Along the way my process turned into steps or layers.
-              <br><br>
-              Base Layer, as the name implies sets a foundation for your editing process. Apply this as a starting point then continue with your workflow.
-            </p>
+	<?php
+endwhile;
 
-          </div>
-        </div>
-
-        <div class="spacer"></div>
-
-        <!-- Slider -->
-        <div class="container slider">
-
-          <div id="before-after-slider">
-            <div id="before-image">
-              <img src="<?php bloginfo('template_url'); ?>/img/before.jpg" alt="before"/>
-            </div>
-          
-            <div id="after-image">
-              <img src="<?php bloginfo('template_url'); ?>/img/after.jpg" alt="After"/>
-            </div>
-        
-            <div id="resizer"></div>
-          
-         </div>
-        </div>  
-        <!-- Slider -->
-
-        
-          <div class="container">
-            <div class="row gx-3" data-isotope>
-              
-              <!-- Item -->
-              <div class="col-6 col-sm-6 col-md-4">
-                <a class="d-block mb-3" href="#" data-bigpicture='{ "imgSrc": "<?php bloginfo('template_url'); ?>/img/sneakers-bl.jpg" }'>
-                  <img class="img-fluid" src="<?php bloginfo('template_url'); ?>/img/sneakers-bl.jpg" alt="...">
-                </a>
-              </div>
-    
-               <!-- Item -->
-               <div class="col-6 col-sm-6 col-md-4">
-                <a class="d-block mb-3" href="#" data-bigpicture='{ "imgSrc": "<?php bloginfo('template_url'); ?>/img/city-bl.jpg" }'>
-                  <img class="img-fluid" src="<?php bloginfo('template_url'); ?>/img/city-bl.jpg" alt="...">
-                </a>
-              </div>
-
-              <!-- Item -->
-              <div class="col-6 col-sm-6 col-md-4">
-                <a class="d-block mb-3" href="#" data-bigpicture='{ "imgSrc": "<?php bloginfo('template_url'); ?>/img/flower-bl.jpg" }'>
-                  <img class="img-fluid" src="<?php bloginfo('template_url'); ?>/img/flower-bl.jpg" alt="...">
-                </a>
-              </div>
-    
-            </div>
-          </div>
-        
-
-        <div class="row">
-          <div class="col-12">
-            <div class="accordion-body">
-              <div class="accordion">
-                <hr>
-                <div class="container">
-                  <div class="label">Install Instructions</div>
-                    <div class="content">
-                      Download the file to your desktop computer (not to your phone).
-                      <br>
-                      Open Lightroom and go to the Presets section. 
-                      <br>
-                      Click on File > Import Profiles & Presets.
-                      <br>
-                      Select the preset file(s) and click Import. → Selecting the preset(s) file.
-                      <br>
-                      Restart Lightroom and your preset(s) will now be listed in the Presets section.
-                    </div>
-                </div>
-                <hr>
-                <div class="container">
-                  <div class="label">Mobile Setup</div>
-                  <div class="content">
-                    How do I get these to work on LR CC Mobile? <br>You'll need to install the presets on your desktop version of Lightroom CC FIRST,  <br>then they will auto-sync into your Lightroom CC Mobile App.
-                  </div>
-                </div>
-                <hr>
-
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="row preset-disclamier justify-content-center">
-          <div class="col-12 text-center">Presets are not to be shared or resold in any manner.</div>
-        </div>
-
-      </div>
-    </article>
-
-<?php get_footer('presets'); ?>
+get_footer();

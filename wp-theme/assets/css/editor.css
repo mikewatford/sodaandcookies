@@ -1,0 +1,9 @@
+/* Block editor: match the front end's fonts. Colors and sizes come from theme.json. */
+@font-face { font-family: "DM Sans"; src: url("../fonts/dm-sans-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../fonts/dm-sans-italic-latin.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: Mulish; src: url("../fonts/mulish-latin.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url("../fonts/playfair-display-italic-latin.woff2") format("woff2"); font-style: italic; font-display: swap; }
+
+body { font-family: "DM Sans", system-ui, sans-serif; color: #6c757d; line-height: 1.7; }
+h1, h2, h3, h4, h5, h6 { font-family: Mulish, system-ui, sans-serif; font-weight: 300; color: #0b0c0d; }
+a { color: #0b0c0d; }

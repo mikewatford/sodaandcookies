@@ -1,47 +1,34 @@
 <?php
+/**
+ * Template Name: Contact
+ *
+ * @package sodaandcookies
+ */
 
-/*
-Template Name: Contact
-*/
-
+get_header( 'light' );
 ?>
 
-<?php get_header('light'); ?>
+<section class="page-intro section">
+	<div class="container split">
+		<div>
+			<p class="eyebrow">Let’s Connect</p>
+			<h1 class="display">Contact</h1>
+		</div>
 
-<div class="spacer"></div>
+		<div>
+			<p class="contact__label">Work &amp; Collaboration</p>
+			<a class="contact__email" href="mailto:hello@sodaandcookies.com">hello@sodaandcookies.com</a>
 
-<!-- CONTACT -->
-<section class="py-7 py-md-9">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-sm-6">
-        <!-- Preheading -->
-        <h6 class="text-xs text-primary">
-          LET'S CONNECT
-        </h6>
-        
-        <!-- Heading -->
-        <h1 class="display-2 mb-4">
-          CONTACT
-        </h1>
-      </div>
-
-      <div class="col-sm-6">
-        <p>
-          WORK &amp; COLLABORATION<br>
-          hello@sodaandcookies.com
-        </p>
-        <p>SOCIALS</p>
-        <a href="https://www.instagram.com/bodegastaples/"><img src="<?php bloginfo('template_url'); ?>/img/ig-contact.png" style="width: 30px; height: 30px;"></a>
-        <a href="https://www.youtube.com/@soda-cookies"><img src="<?php bloginfo('template_url'); ?>/img/youtube-contact.png" style="width: 40px; height: 40px;"></a>
-      </div>
-    </div>
-
-  </div>
+			<p class="contact__label">Socials</p>
+			<ul class="socials">
+				<li><a href="https://www.instagram.com/bodegastaples/" rel="me noopener"><?php echo sc_theme_img( 'ig-contact.png', 'Instagram' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a></li>
+				<li><a href="https://www.youtube.com/@soda-cookies" rel="me noopener"><?php echo sc_theme_img( 'youtube-contact.png', 'YouTube' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a></li>
+			</ul>
+		</div>
+	</div>
 </section>
 
-<?php get_template_part( 'inc/divider' ); ?>
-
-<?php get_template_part( 'inc/booking' ); ?>
-
-<?php get_footer(); ?>
+<?php
+sc_divider();
+sc_booking_band();
+get_footer();

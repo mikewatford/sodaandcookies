@@ -1,72 +1,58 @@
 <?php
-/*
-Template Name: About
-*/
-?>
+/**
+ * Template Name: About
+ *
+ * Custom fields: heading, sub-heading, lead-heading, lead-content.
+ *
+ * @package sodaandcookies
+ */
 
-<?php get_header(); ?>
+get_header();
 
-    <!-- HEADER -->
-    <header data-jarallax data-speed=".8" style="margin-top: -50px; background-image: url(<?php bloginfo('template_url'); ?>/img/about-me.jpg);">
-        <div class="pt-10 pb-8 pt-md-15 pb-md-13"></div>
-    </header>
+sc_hero(
+	array(
+		'image_file' => 'about-me.webp',
+		'overlay'    => false,
+	)
+);
 
-    <section class="py-7 py-md-9">
-      <div class="container">
-        <div class="row justify-content-center">
+while ( have_posts() ) :
+	the_post();
+	?>
 
-          <div class="col-sm">
-            <img src="<?php bloginfo('template_directory'); ?>/img/me.jpg" width="375" height="500" alt="Meet Mike Watford">
-          </div>
+	<section class="section about">
+		<div class="container">
+			<div class="split">
+				<figure class="about__portrait">
+					<?php echo sc_theme_img( 'me.webp', __( 'Mike Watford, photographer, Bay Area', 'sodaandcookies' ), array( 'sizes' => '(min-width: 992px) 375px, 100vw' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				</figure>
+				<div>
+					<h1><?php echo esc_html( sc_field( 'heading' ) ? wp_strip_all_tags( sc_field( 'heading' ) ) : get_the_title() ); ?></h1>
+					<?php if ( sc_field( 'sub-heading' ) ) : ?>
+						<p><?php sc_the_field( 'sub-heading' ); ?></p>
+					<?php endif; ?>
+				</div>
+			</div>
 
-          <div class="col-sm">
-          
-          <?php if (have_posts()) : ?>
-          <?php while (have_posts()) : the_post(); ?>
+			<div class="split about__story">
+				<figure class="about__story-img">
+					<?php echo sc_theme_img( 'about-sc.webp', __( 'Behind the scenes at Soda & Cookies', 'sodaandcookies' ), array( 'sizes' => '(min-width: 992px) 620px, 100vw' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				</figure>
+				<div>
+					<?php if ( sc_field( 'lead-heading' ) ) : ?>
+						<p class="lead"><?php sc_the_field( 'lead-heading' ); ?></p>
+					<?php endif; ?>
+					<?php if ( sc_field( 'lead-content' ) ) : ?>
+						<p><?php sc_the_field( 'lead-content' ); ?></p>
+					<?php endif; ?>
+				</div>
+			</div>
+		</div>
+	</section>
 
-            <!-- Heading -->
-            <h2 class="mb-2">
-              <?php the_field('heading'); ?>
-            </h2>
+	<?php
+endwhile;
 
-            <!-- Subheading -->
-            <p class="mb-6">
-              <?php the_field('sub-heading'); ?>
-            </p>
-
-          </div>
-        </div>
-        <div class="row align-items-center justify-content-between">
-          <div class="col-md-6 order-md-2">
-
-            <!-- Image -->
-            <img class="img-fluid mw-md-120 clip-top-start" src="<?php bloginfo('template_directory'); ?>/img/about-sc.jpg" alt="About Soda and Cookies">
-
-          </div>
-          <div class="col-md-5 order-md-1">
-
-            <!-- Text -->
-            <p class="lead text-black">
-            <?php the_field('lead-heading'); ?>
-            </p>
-
-            <!-- Text -->
-            <p class="mb-6">
-            <?php the_field('lead-content'); ?>
-            </p>
-          
-            <?php endwhile; ?>
-
-            <?php endif; ?>
-
-
-          </div>
-        </div>
-      </div>
-    </section>
-    
-    <?php get_template_part( 'inc/divider' ); ?>
-    
-    <?php get_template_part( 'inc/booking' ); ?>
-
-<?php get_footer(); ?>
+sc_divider();
+sc_booking_band();
+get_footer();
