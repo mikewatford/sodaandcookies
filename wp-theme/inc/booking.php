@@ -15,11 +15,11 @@ Template Name: Booking Router
 
                 <!-- Description -->
                 <p class="mb-6 text-white-75">
-                It's probably time to get that headshot retaken, right? Got fresh kicks and you want to show them off? Then let's get it going!
+                Ready to capture your memories and tell your unique story? Book a session with me today and let's create something special.
                 </p>
 
                 <!-- Button -->
-                <a class="cta-button" href="/booking/">Book a Session</a>
+                <a class="cta-button" href="/sessions/">Book a Session</a>
 
               </div>
             </div>

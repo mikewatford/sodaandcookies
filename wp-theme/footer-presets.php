@@ -4,24 +4,24 @@
         <div class="row gx-7">
           
           <div class="col-lg-2 col-sm-3">
-            <img src="<?php bloginfo('template_url'); ?>/img/footer-seal.png">
+            <img src="<?php echo get_template_directory_uri().'/img/footer-submark.png'?>">
           </div>
           
           <div class="col-sm-2 col-md-2">
             <ul class="list-unstyled mb-6">
               <li class="d-flex mb-2"><a href="/blog/">Blog</a></li>
-              <li class="d-flex mb-2"><a href="/shop/">Shop</a></li>
               <li class="d-flex mb-2"><a href="/portfolio/">Portfolio</a></li>
               <li class="d-flex mb-2"><a href="/about/">About</a></li>
+              <li class="d-flex mb-2"><a href="/sessions/">Book a Session</a></li>
             </ul>
           </div>
 
           <div class="col-sm-2 col-md-2">
             <ul class="list-unstyled mb-6">
               <li class="d-flex mb-2"><a href="/contact/">Contact</a></li>
-              <li class="d-flex mb-2"><a href="/booking/">Book a Session</a></li>
               <li class="d-flex mb-2"><a href="https://www.instagram.com/bodegastaples/">Instagram</a></li>
-              <li class="d-flex mb-2"><a href="https://twitter.com/bodegastaples">Twitter</a></li>
+              <li class="d-flex mb-2"><a href="https://www.youtube.com/@soda-cookies">YouTube</a></li>
+              <li class="d-flex mb-2"><a href="/presets/">Presets</a></li>
             </ul>
           </div>
           
@@ -70,11 +70,11 @@
     </div>
     <!-- JAVASCRIPT -->
     <!-- Vendor JS -->
-    <script src="<?php bloginfo('template_url'); ?>/js/vendor.bundle.js"></script>
+    <script src="https://sodaandcookies.com/wp-content/themes/wp-theme/js/vendor.bundle.js"></script>
     
     <!-- Theme JS -->
-    <script src="<?php bloginfo('template_url'); ?>/js/theme.bundle.js"></script>
-    <script src="<?php bloginfo('template_url'); ?>/js/base-layer.js"></script>
+    <script src="https://sodaandcookies.com/wp-content/themes/wp-theme/js/theme.bundle.js"></script>
+    <script src="https://sodaandcookies.com/wp-content/themes/wp-theme/js/base-layer.js"></script>
     <script src="https://kit.fontawesome.com/67ecf81e4e.js" crossorigin="anonymous"></script>
 
   </body>

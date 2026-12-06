@@ -84,11 +84,7 @@ $alt = get_post_meta($thumbnail_id, '_wp_attachment_image_alt', true);
       </div>
     </section>
 
-  <section>
-    <div class="container">
-      <div class="mt-6 mt-md-9 mb-0 divider"></div>
-    </div>
-  </section>
+  <?php get_template_part( 'inc/divider' ); ?>
 
   <?php endwhile; ?>
   <?php else : ?>

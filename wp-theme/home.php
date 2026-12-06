@@ -35,12 +35,12 @@ $home = array(
 
               <!-- Heading -->
               <h1 class="display-1 text-white mb-4">
-                Purpose Through Creative Distraction
+                Purpose&nbsp;Through<br>Creative&nbsp;Distraction
               </h1>
 
               <!-- Subheading -->
               <p class="text-center mb-7 white">
-                Hi there, I'm Mike Watford. <br>I'm a professional photographer and short form video creator based in Northern California.
+                Hi there, I'm Mike Watford. <br>A professional photographer and video creator based in the Bay Area.
               </p>
 
               <!-- Button -->
@@ -90,7 +90,7 @@ $home = array(
     </section>
 
     <!-- Shop Feature -->
-    <section class="py-7 py-md-9 bg-light bg-cover" style="background-image: url(<?php the_field('featured_image'); ?>); height: 350px;">
+    <section class="py-7 py-md-9 bg-light bg-cover" style="background-image: url(<?php the_field('featured_image'); ?>); height: 350px; border-left: 1px solid white; border-right: 1px solid white;">
       <div class="container">
         <div class="col-lg-4">
           
@@ -104,7 +104,7 @@ $home = array(
           </div>
 
           <a href="<?php the_field('shop_link'); ?>">
-            <div class="shop-home cta-button">Free Preset</div>
+            <div class="shop-home cta-button"><?php the_field('shop_cta'); ?></div>
           </a>
           
         </div>

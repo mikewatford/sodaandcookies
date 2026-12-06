@@ -8,21 +8,18 @@ Template Name: About
 
     <!-- HEADER -->
     <header data-jarallax data-speed=".8" style="margin-top: -50px; background-image: url(<?php bloginfo('template_url'); ?>/img/about-me.jpg);">
-        <div class="pt-10 pb-8 pt-md-15 pb-md-13 bg-black-50">
-            <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-12 col-md-8 col-lg-6 text-center">
-                <h1 class="display-6 fw-bold text-white">About Mike</h1>
-                </div>
-            </div>
-            </div>
-        </div>
+        <div class="pt-10 pb-8 pt-md-15 pb-md-13"></div>
     </header>
 
     <section class="py-7 py-md-9">
       <div class="container">
         <div class="row justify-content-center">
-          <div class="col-lg-9 text-center">
+
+          <div class="col-sm">
+            <img src="<?php bloginfo('template_directory'); ?>/img/me.jpg" width="375" height="500" alt="Meet Mike Watford">
+          </div>
+
+          <div class="col-sm">
           
           <?php if (have_posts()) : ?>
           <?php while (have_posts()) : the_post(); ?>
@@ -67,7 +64,9 @@ Template Name: About
         </div>
       </div>
     </section>
-
+    
+    <?php get_template_part( 'inc/divider' ); ?>
+    
     <?php get_template_part( 'inc/booking' ); ?>
 
 <?php get_footer(); ?>
