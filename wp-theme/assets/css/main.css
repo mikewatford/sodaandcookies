@@ -786,6 +786,12 @@ a.tile:hover .media__img,
 	aspect-ratio: 3 / 4;
 	object-fit: cover;
 }
+.about__intro > p:first-child {
+	color: var(--stone);
+	font-family: var(--font-brand);
+	font-style: italic;
+	font-size: 1.125rem;
+}
 .about__story { align-items: center; margin-top: var(--section); }
 @media (min-width: 992px) {
 	.about__story { grid-template-columns: 5fr 6fr; }

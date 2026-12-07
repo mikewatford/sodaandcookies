@@ -29,7 +29,7 @@ while ( have_posts() ) :
 				<div>
 					<h1><?php echo esc_html( sc_field( 'heading' ) ? wp_strip_all_tags( sc_field( 'heading' ) ) : get_the_title() ); ?></h1>
 					<?php if ( sc_field( 'sub-heading' ) ) : ?>
-						<p><?php sc_the_field( 'sub-heading' ); ?></p>
+						<div class="about__intro"><?php echo wp_kses_post( wpautop( (string) sc_field( 'sub-heading' ) ) ); ?></div>
 					<?php endif; ?>
 				</div>
 			</div>
@@ -43,7 +43,7 @@ while ( have_posts() ) :
 						<p class="lead"><?php sc_the_field( 'lead-heading' ); ?></p>
 					<?php endif; ?>
 					<?php if ( sc_field( 'lead-content' ) ) : ?>
-						<p><?php sc_the_field( 'lead-content' ); ?></p>
+						<div class="about__text"><?php echo wp_kses_post( wpautop( (string) sc_field( 'lead-content' ) ) ); ?></div>
 					<?php endif; ?>
 				</div>
 			</div>
