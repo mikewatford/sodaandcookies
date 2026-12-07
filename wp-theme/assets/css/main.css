@@ -1137,3 +1137,9 @@ a.tile:hover .media__img,
 @media (max-width: 699px) {
 	.blog-search__input { font-size: 1rem; }
 }
+
+/* Home hero actions: primary button + quieter text link */
+.hero__actions { justify-content: center; gap: 1.5rem; }
+.hero__actions .hero__link { margin-top: 0; font-size: 0.875rem; letter-spacing: 1px; }
+.hero__actions .hero__link:hover { opacity: 0.8; }
+.hero--tall .hero__body { max-width: 42rem; }
