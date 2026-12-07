@@ -19,6 +19,7 @@ inc/seo.php          Meta description, Open Graph, JSON-LD (turns itself off if 
 inc/template-tags.php  Helpers: images, hero, gallery, menus
 header.php           One header. get_header( 'light' ) gives the white-bar version
 footer.php           Footer + lightbox
+search.php           Blog search results (same grid and pagination as the blog)
 parts/               Booking band, blog card, FAQ, empty state
 patterns/            Block patterns: Event recap, Portfolio collection, Behind the shot
 assets/css/main.css  All styles, no framework
