@@ -24,6 +24,7 @@ sc_hero(
 		'image_file' => 'blog.webp',
 		'title'      => 'The Blog',
 		'sub'        => 'A collection of sights and experiences',
+		'search'     => true,
 	)
 );
 ?>
@@ -41,13 +42,7 @@ sc_hero(
 				?>
 			</div>
 
-			<?php if ( $sc_posts->max_num_pages > 1 ) : ?>
-				<nav class="pagination" aria-label="<?php esc_attr_e( 'Blog pages', 'sodaandcookies' ); ?>">
-					<div class="pagination__prev"><?php next_posts_link( __( 'Older posts', 'sodaandcookies' ), $sc_posts->max_num_pages ); ?></div>
-					<div class="pagination__count"><?php echo esc_html( $sc_paged . ' / ' . $sc_posts->max_num_pages ); ?></div>
-					<div class="pagination__next"><?php previous_posts_link( __( 'Newer posts', 'sodaandcookies' ) ); ?></div>
-				</nav>
-			<?php endif; ?>
+			<?php sc_blog_pagination( $sc_posts, $sc_paged ); ?>
 
 			<?php wp_reset_postdata(); ?>
 		<?php else : ?>

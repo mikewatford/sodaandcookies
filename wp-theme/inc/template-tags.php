@@ -244,6 +244,7 @@ function sc_return_space() {
  *     @type bool   $parallax   Subtle scroll parallax (home page only).
  *     @type bool   $overlay    Dark overlay. Default true.
  *     @type string $srcset     Optional srcset for theme images.
+ *     @type bool   $search     Show the blog search field under the text.
  * }
  */
 function sc_hero( $args ) {
@@ -260,6 +261,7 @@ function sc_hero( $args ) {
 			'parallax'   => false,
 			'overlay'    => true,
 			'srcset'     => '',
+			'search'     => false,
 		)
 	);
 
@@ -294,7 +296,7 @@ function sc_hero( $args ) {
 	}
 	echo '</div>';
 
-	if ( $args['title'] || $args['sub'] || $args['extra'] ) {
+	if ( $args['title'] || $args['sub'] || $args['extra'] || $args['search'] ) {
 		echo '<div class="hero__body">';
 		if ( $args['title'] ) {
 			$tag = in_array( $args['heading'], array( 'h1', 'h2', 'p' ), true ) ? $args['heading'] : 'h1';
@@ -305,6 +307,9 @@ function sc_hero( $args ) {
 		}
 		if ( $args['extra'] ) {
 			echo wp_kses_post( $args['extra'] );
+		}
+		if ( $args['search'] ) {
+			get_template_part( 'parts/search-form' );
 		}
 		echo '</div>';
 	}
@@ -362,3 +367,39 @@ function sc_booking_band( $args = array() ) {
 function sc_divider() {
 	echo '<hr class="divider" aria-hidden="true">';
 }
+
+/**
+ * Blog pagination: "Older posts · 2 / 5 · Newer posts".
+ * Shared by the blog page and search results so they look the same.
+ *
+ * @param WP_Query $query Query being paginated.
+ * @param int      $paged Current page.
+ * @param string   $label Accessible label.
+ */
+function sc_blog_pagination( $query, $paged, $label = '' ) {
+	if ( $query->max_num_pages < 2 ) {
+		return;
+	}
+	$label = $label ? $label : __( 'Blog pages', 'sodaandcookies' );
+	?>
+	<nav class="pagination" aria-label="<?php echo esc_attr( $label ); ?>">
+		<div class="pagination__prev"><?php next_posts_link( __( 'Older posts', 'sodaandcookies' ), $query->max_num_pages ); ?></div>
+		<div class="pagination__count"><?php echo esc_html( $paged . ' / ' . $query->max_num_pages ); ?></div>
+		<div class="pagination__next"><?php previous_posts_link( __( 'Newer posts', 'sodaandcookies' ) ); ?></div>
+	</nav>
+	<?php
+}
+
+/**
+ * Search: blog posts only, 12 per page like the blog.
+ *
+ * @param WP_Query $query Main query.
+ */
+function sc_search_query( $query ) {
+	if ( ! is_admin() && $query->is_main_query() && $query->is_search() ) {
+		$query->set( 'post_type', 'post' );
+		$query->set( 'posts_per_page', 12 );
+		$query->set( 'ignore_sticky_posts', true );
+	}
+}
+add_action( 'pre_get_posts', 'sc_search_query' );
