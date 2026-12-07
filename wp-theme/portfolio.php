@@ -3,7 +3,7 @@
  * Template Name: Portfolio
  *
  * Grid of portfolio collections (the "portfolio" post type).
- * The page's featured image is the hero; "sub-heading" and "video_url" are custom fields.
+ * The page's featured image is the hero; "sub-heading" is a custom field.
  *
  * @package sodaandcookies
  */
@@ -24,13 +24,11 @@ $sc_collections = new WP_Query(
 
 get_header();
 
-$sc_reel = sc_field( 'video_url', $sc_page_id );
 sc_hero(
 	array(
 		'image_id' => get_post_thumbnail_id( $sc_page_id ),
 		'title'    => get_the_title( $sc_page_id ),
 		'sub'      => (string) sc_field( 'sub-heading', $sc_page_id ),
-		'extra'    => $sc_reel ? '<a class="hero__link" href="' . esc_url( $sc_reel ) . '">Cinematographer Reel</a>' : '',
 	)
 );
 ?>
