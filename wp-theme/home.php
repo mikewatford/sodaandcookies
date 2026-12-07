@@ -117,7 +117,7 @@ if ( $sc_promo_img || sc_field( 'title', $sc_page_id ) ) :
 <section class="section latest">
 	<div class="container">
 		<div class="latest__head">
-			<h2 class="latest__label">Latest on the blog</h2>
+			<h2 class="latest__label">Recent stories</h2>
 			<a class="btn latest__all" href="<?php echo esc_url( home_url( '/blog/' ) ); ?>">Browse all Posts</a>
 		</div>
 
