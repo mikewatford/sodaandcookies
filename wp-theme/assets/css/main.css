@@ -833,6 +833,9 @@ a.tile:hover .media__img,
 	height: 21.875rem;
 	object-fit: cover;
 }
+.sessions__book { scroll-margin-top: 6rem; }
+.sessions__calendar { margin-top: 1.25rem; }
+.sessions__fallback { margin-top: 1.25rem; }
 .steps {
 	margin: 0;
 	padding-left: 1.25rem;

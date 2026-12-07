@@ -5,15 +5,20 @@
  * Sessions page: intro, pricing, process, booking band, FAQ.
  * FAQ comes from custom fields faq1-question / faq1-answer and up.
  *
+ * Booking: put the FluentBooking block or shortcode in the page content.
+ * When the content is filled, it renders in a #book section and every
+ * "Schedule" button scrolls there. Empty content falls back to Pixieset.
+ *
  * @package sodaandcookies
  */
-
-$sc_book_url = 'https://soda-and-cookies.pixieset.com/booking/portraits';
 
 get_header( 'light' );
 
 while ( have_posts() ) :
 	the_post();
+
+	$sc_has_booking = '' !== trim( get_the_content() );
+	$sc_book_url    = $sc_has_booking ? '#book' : 'https://soda-and-cookies.pixieset.com/booking/portraits';
 	?>
 
 	<article class="page-intro">
@@ -22,7 +27,11 @@ while ( have_posts() ) :
 			<div class="split">
 				<div>
 					<h1 class="display">BOOK A SESSION</h1>
-					<a class="btn external" href="<?php echo esc_url( $sc_book_url ); ?>" rel="noopener">Schedule</a>
+					<?php if ( $sc_has_booking ) : ?>
+						<a class="btn" href="#book">Schedule</a>
+					<?php else : ?>
+						<a class="btn external" href="<?php echo esc_url( $sc_book_url ); ?>" rel="noopener">Schedule</a>
+					<?php endif; ?>
 				</div>
 				<p>Glad to have you here and excited for the chance to help you create impressive moments through your portraits. Please explore below for pricing, what to expect and FAQ.<br><br>Please don’t hesitate to reach out with any questions or concerns.</p>
 			</div>
@@ -53,12 +62,27 @@ while ( have_posts() ) :
 				<div>
 					<p>I am excited to work with you and provide a unique, high-quality experience during your photo session. To ensure a successful shoot, please see the following expectations and process:</p>
 					<ol class="steps">
-						<li>Before the photoshoot, we will discuss the desired location, date, and time for the shoot. After these details have been confirmed, a contract outlining all expectations of both parties must be signed along with a 25% deposit to secure your booking.</li>
+						<?php if ( $sc_has_booking ) : ?>
+							<li>Pick a date and time in the calendar below. When you book, you’ll agree to the <a href="<?php echo esc_url( home_url( '/session-agreement/' ) ); ?>">session agreement</a> and pay a 25% deposit to hold your spot. A copy of the agreement comes with your confirmation email. Don’t see a time that works? <a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Reach out</a> and we’ll find one.</li>
+						<?php else : ?>
+							<li>Before the photoshoot, we will discuss the desired location, date, and time for the shoot. After these details have been confirmed, a contract outlining all expectations of both parties must be signed along with a 25% deposit to secure your booking.</li>
+						<?php endif; ?>
 						<li>Please arrive at the designated photoshoot location on time - no more than 15 minutes late or a $30 late fee will be charged. If the photoshoot is located outside of a 20-mile radius from San Jose, CA, an additional travel fee ranging from $20-50 will also apply.</li>
-						<li>I will provide professional and friendly service throughout our session to make sure that you feel comfortable and that your vision for the photos comes to life! After taking some dope photos of you, the images will be delivered via a personalized Pixieset gallery sent directly to an email address you provide.</li>
+						<li>I will provide professional and friendly service throughout our session to make sure that you feel comfortable and that your vision for the photos comes to life! After taking some dope photos of you, the images will be delivered through a private online gallery sent directly to the email address you provide.</li>
 					</ol>
 				</div>
 			</section>
+
+			<?php if ( $sc_has_booking ) : ?>
+				<section id="book" class="sessions__price sessions__book" aria-labelledby="book-title">
+					<p class="eyebrow">Schedule</p>
+					<h2 id="book-title" class="display">Pick a Time</h2>
+					<div class="sessions__calendar">
+						<?php the_content(); ?>
+					</div>
+					<p class="sessions__fallback">Don’t see a time that works? <a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Reach out</a> and we’ll find one.</p>
+				</section>
+			<?php endif; ?>
 		</div>
 	</article>
 
