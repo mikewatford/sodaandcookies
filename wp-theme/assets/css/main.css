@@ -541,10 +541,6 @@ a.tile:hover .media__img,
 /* Home -------------------------------------------------------------------- */
 .home-hero .hero__body { max-width: 38rem; }
 
-.home-feature { --tile-h: 30rem; }
-.home-feature .tile { padding: 2.5rem 1.25rem; }
-.home-feature .tile--start { justify-content: flex-start; }
-.home-feature .tile__title { font-size: 1.75rem; margin-bottom: 0.25rem; }
 
 .promo {
 	--tile-h: 21.875rem;
@@ -1093,7 +1089,6 @@ a.tile:hover .media__img,
 /* Small screens: shorter tiles so a phone shows more than one per screen */
 @media (max-width: 699px) {
 	.post-grid,
-	.home-feature,
 	.latest__grid { --tile-h: 24rem; }
 	.latest__featured,
 	.promo { --tile-h: 18rem; }
@@ -1143,3 +1138,37 @@ a.tile:hover .media__img,
 .hero__actions .hero__link { margin-top: 0; font-size: 0.875rem; letter-spacing: 1px; }
 .hero__actions .hero__link:hover { opacity: 0.8; }
 .hero--tall .hero__body { max-width: 42rem; }
+
+/* Home: What I shoot ----------------------------------------------------- */
+.shoots { padding-top: var(--section); }
+.shoots__head { margin-bottom: 1.25rem; }
+.shoots__grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+}
+@media (min-width: 1000px) {
+	.shoots__grid { grid-template-columns: repeat(4, 1fr); }
+}
+.shoots__tile {
+	--tile-h: clamp(14rem, 34vw, 30rem);
+	justify-content: flex-end;
+	align-items: center;
+	padding-bottom: clamp(1.25rem, 3vw, 2.5rem);
+	text-align: center;
+	border: 1px solid var(--line);
+}
+.shoots__tile .tile__title { margin-bottom: 0.25rem; font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); }
+.shoots__more {
+	color: var(--paper);
+	font-size: 0.875rem;
+	letter-spacing: 1px;
+	border-bottom: 1px solid currentColor;
+	opacity: 0;
+	transform: translateY(0.25rem);
+	transition: opacity 0.3s, transform 0.3s var(--ease);
+}
+.shoots__tile:hover .shoots__more,
+.shoots__tile:focus-visible .shoots__more { opacity: 1; transform: none; }
+@media (hover: none) {
+	.shoots__more { opacity: 1; transform: none; }
+}

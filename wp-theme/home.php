@@ -51,21 +51,43 @@ sc_hero(
 );
 ?>
 
-<section class="tiles tiles--2 tiles--lined home-feature" aria-label="<?php esc_attr_e( 'Explore', 'sodaandcookies' ); ?>">
-	<article class="tile tile--start">
-		<?php echo sc_theme_img( 'youtube.webp', '', array( 'sizes' => '(min-width: 900px) 50vw, 100vw' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-		<h2 class="tile__title">The YouTube Channel</h2>
-		<p class="tile__text">Videos on photography, sneakers, and creative endeavors</p>
-		<div><a class="btn btn--light tile__link" href="https://www.youtube.com/channel/UCvVv-RxIdEKAaLT1ilc6bLw" rel="me noopener">Subscribe</a></div>
-	</article>
-
-	<article class="tile tile--end">
-		<?php echo sc_theme_img( 'porfolio-home.webp', '', array( 'sizes' => '(min-width: 900px) 50vw, 100vw' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-		<h2 class="tile__title">The Portfolio</h2>
-		<p class="tile__text">Portraits, landscape, and more</p>
-		<div><a class="btn btn--light tile__link" href="<?php echo esc_url( home_url( '/portfolio/' ) ); ?>">View the Work</a></div>
-	</article>
-</section>
+<?php
+// "What I shoot": first four portfolio collections, in the order set on each collection.
+$sc_shoots = new WP_Query(
+	array(
+		'post_type'      => 'portfolio',
+		'post_status'    => 'publish',
+		'posts_per_page' => 4,
+		'orderby'        => array(
+			'menu_order' => 'ASC',
+			'date'       => 'DESC',
+		),
+		'no_found_rows'  => true,
+	)
+);
+if ( $sc_shoots->have_posts() ) :
+	?>
+	<section class="shoots" aria-labelledby="shoots-title">
+		<div class="container shoots__head">
+			<h2 id="shoots-title" class="latest__label">What I shoot</h2>
+		</div>
+		<div class="shoots__grid">
+			<?php
+			while ( $sc_shoots->have_posts() ) :
+				$sc_shoots->the_post();
+				?>
+				<a class="tile shoots__tile" href="<?php the_permalink(); ?>">
+					<?php echo sc_post_img( null, 'sc-tile', array( 'sizes' => '(min-width: 1000px) 25vw, 50vw' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<h3 class="tile__title"><?php the_title(); ?></h3>
+					<span class="shoots__more" aria-hidden="true">View gallery</span>
+				</a>
+				<?php
+			endwhile;
+			wp_reset_postdata();
+			?>
+		</div>
+	</section>
+<?php endif; ?>
 
 <?php
 // Promo band (preset / shop drop). Managed from the Home page's custom fields.
