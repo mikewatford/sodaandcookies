@@ -2,7 +2,7 @@
 /**
  * Template Name: Home
  *
- * Front page: hero, YouTube + Portfolio tiles, promo band, latest posts.
+ * Front page: hero, What I shoot row, promo band, latest posts.
  *
  * @package sodaandcookies
  */
@@ -68,9 +68,7 @@ $sc_shoots = new WP_Query(
 if ( $sc_shoots->have_posts() ) :
 	?>
 	<section class="shoots" aria-labelledby="shoots-title">
-		<div class="container shoots__head">
-			<h2 id="shoots-title" class="latest__label">What I shoot</h2>
-		</div>
+		<h2 id="shoots-title" class="screen-reader-text">What I shoot</h2>
 		<div class="shoots__grid">
 			<?php
 			while ( $sc_shoots->have_posts() ) :

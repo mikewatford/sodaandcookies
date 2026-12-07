@@ -1140,8 +1140,6 @@ a.tile:hover .media__img,
 .hero--tall .hero__body { max-width: 42rem; }
 
 /* Home: What I shoot ----------------------------------------------------- */
-.shoots { padding-top: var(--section); }
-.shoots__head { margin-bottom: 1.25rem; }
 .shoots__grid {
 	display: grid;
 	grid-template-columns: repeat(2, 1fr);
