@@ -39,8 +39,11 @@ sc_hero(
 	array(
 		'image_file' => 'header.webp',
 		'title'      => 'Purpose&nbsp;Through<br>Creative&nbsp;Distraction',
-		'sub'        => 'Hi there, I’m Mike Watford.<br>A professional photographer and video creator based in the Bay Area.',
-		'extra'      => '<a class="btn btn--light btn--thin" href="' . esc_url( home_url( '/about/' ) ) . '">The Full Story</a>',
+		'sub'        => 'Hi there, I’m Mike Watford.<br>A Bay Area photographer and video creator for portraits, food, events and product.',
+		'extra'      => '<div class="btn-row hero__actions">'
+			. '<a class="btn btn--light btn--thin" href="' . esc_url( home_url( '/portfolio/' ) ) . '">View Portfolio</a>'
+			. '<a class="hero__link" href="' . esc_url( home_url( '/sessions/' ) ) . '">Book a Session</a>'
+			. '</div>',
 		'tall'       => true,
 		'parallax'   => true,
 		'srcset'     => sc_asset( 'header-1200.webp' ) . ' 1200w, ' . sc_asset( 'header.webp' ) . ' 2400w',
