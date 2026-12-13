@@ -22,7 +22,7 @@ while ( have_posts() ) :
 					<p class="eyebrow">Lightroom Preset</p>
 					<h1 class="display">Base Layer</h1>
 					<?php if ( $sc_download ) : ?>
-						<a class="btn" href="<?php echo esc_url( $sc_download ); ?>" download>Download Base Layer (free)</a>
+						<a class="btn" href="<?php echo esc_url( $sc_download ); ?>" download>Download</a>
 						<p class="presets__meta">Free for personal and client work. Desktop and mobile Lightroom.</p>
 					<?php endif; ?>
 				</div>
