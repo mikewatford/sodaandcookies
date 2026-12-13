@@ -23,7 +23,7 @@ while ( have_posts() ) :
 					<h1 class="display">Base Layer</h1>
 					<?php if ( $sc_download ) : ?>
 						<a class="btn" href="<?php echo esc_url( $sc_download ); ?>" download>Download</a>
-						<p class="presets__meta">Free for personal and client work. Desktop and mobile Lightroom.</p>
+						<p class="presets__meta" style="margin-top: 15px;">Free for personal and client work. Desktop and mobile Lightroom.</p>
 					<?php endif; ?>
 				</div>
 				<div>
